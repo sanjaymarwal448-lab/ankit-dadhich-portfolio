@@ -98,10 +98,9 @@ h3{font-size:clamp(1.35rem,2.4vw,2rem);letter-spacing:-.04em;margin:7px 0}
   nav{justify-content:space-between;width:100%;gap:12px}
   .work-grid,.about-grid,.cv-grid{grid-template-columns:1fr}
   .hero{
-    --mobile-plot-height:clamp(205px,61vw,310px);
     margin-block:0;
     min-height:0;
-    padding:clamp(32px,9vw,54px) 0 calc(var(--mobile-plot-height) + 16px);
+    padding:clamp(56px,16vw,96px) 0;
   }
   .hero h1{
     font-size:clamp(3.35rem,16.4vw,6.5rem);
@@ -114,12 +113,13 @@ h3{font-size:clamp(1.35rem,2.4vw,2rem);letter-spacing:-.04em;margin:7px 0}
   .hero .actions{margin-top:20px}
   .plot{
     --orbit-x:.5;
-    --orbit-y:.49;
-    inset:auto -20px 0;
-    height:var(--mobile-plot-height);
+    --orbit-y:.5;
+    inset:0 -20px;
     mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(to bottom,transparent,#000 19%,#000 81%,transparent);
   }
-  .plot::after{background:none}
+  .plot::after{background:linear-gradient(90deg,#101211b0,#10121157 55%,#10121126)}
+  .hero .intro{text-shadow:0 1px 9px #101211,0 1px 2px #101211}
+  .hero .button{text-shadow:none}
   .portrait{max-width:390px}
   .section-head{align-items:flex-start;flex-direction:column}
 }
