@@ -100,17 +100,27 @@ h3{font-size:clamp(1.35rem,2.4vw,2rem);letter-spacing:-.04em;margin:7px 0}
   .nav-toggle{
     display:inline-flex;
     align-items:center;
-    gap:9px;
-    min-height:44px;
-    padding:0 12px;
+    justify-content:center;
+    width:44px;
+    height:44px;
+    padding:0;
     color:var(--ink);
     background:var(--panel);
     border:1px solid var(--line);
     border-radius:7px;
     cursor:pointer;
   }
-  .nav-toggle span{width:7px;height:7px;border:solid var(--accent);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
-  .nav-toggle[aria-expanded="true"] span{transform:translateY(2px) rotate(225deg)}
+  .nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{
+    width:20px;
+    height:2px;
+    border-radius:2px;
+    background:currentColor;
+  }
+  .nav-toggle span{position:relative}
+  .nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;left:0}
+  .nav-toggle span::before{top:-6px}
+  .nav-toggle span::after{top:6px}
+  .nav-toggle[aria-expanded="true"]{color:var(--accent)}
   .nav-toggle:not([hidden]) + nav{
     position:absolute;
     z-index:2;
