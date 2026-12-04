@@ -20,6 +20,7 @@ h1,h2,h3,h4,p,figure{margin:0}
 nav{display:flex;align-items:center;gap:clamp(15px,3vw,42px)}
 nav a,.footer{color:var(--muted);font-size:.9rem}
 nav a:hover,.footer a:hover{color:var(--accent)}
+.nav-toggle{display:none}
 .hero{
   position:relative;
   isolation:isolate;
@@ -94,8 +95,40 @@ h3{font-size:clamp(1.35rem,2.4vw,2rem);letter-spacing:-.04em;margin:7px 0}
 @media(max-width:900px){.shell{width:calc(100% - 52px)}.plot{--orbit-x:.74;--orbit-y:.42}}
 @media(max-width:690px){
   .shell{width:calc(100% - 40px)}
-  .top{align-items:flex-start;flex-direction:column;padding-block:14px;gap:12px}
+  .top{position:relative;min-height:68px;flex-wrap:wrap;padding-block:12px;gap:12px}
   nav{justify-content:space-between;width:100%;gap:12px}
+  .nav-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    min-height:44px;
+    padding:0 12px;
+    color:var(--ink);
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:7px;
+    cursor:pointer;
+  }
+  .nav-toggle span{width:7px;height:7px;border:solid var(--accent);border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span{transform:translateY(2px) rotate(225deg)}
+  .nav-toggle:not([hidden]) + nav{
+    position:absolute;
+    z-index:2;
+    top:calc(100% + 8px);
+    right:0;
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    width:min(240px,100%);
+    padding:5px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:9px;
+    box-shadow:0 12px 28px #0006;
+  }
+  .nav-toggle:not([hidden])[aria-expanded="false"] + nav{display:none}
+  nav a{display:flex;align-items:center;min-height:44px;padding-inline:12px;border-radius:5px}
+  nav a:hover,nav a:focus-visible{background:#242d21}
   .work-grid,.about-grid,.cv-grid{grid-template-columns:1fr}
   .hero{
     margin-block:0;

@@ -16,8 +16,27 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell top" id="top">
   <a class="brand" href="#top"><span class="brand-photo"><img src="portrait-studio.jpg" alt="" width="960" height="834"></span>Ankit Dadhich</a>
-  <nav aria-label="Main"><a href="#research">Research</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true"></span></button>
+  <nav id="main-nav" aria-label="Main"><a href="#research">Research</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact</a></nav>
 </header>
+<script>
+  const navToggle = document.querySelector('.nav-toggle');
+  const mainNav = document.getElementById('main-nav');
+  const closeMenu = () => navToggle.setAttribute('aria-expanded', 'false');
+  navToggle.hidden = false;
+  navToggle.addEventListener('click', () => {
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+  });
+  mainNav.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closeMenu();
+  });
+  navToggle.closest('header').addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || navToggle.getAttribute('aria-expanded') !== 'true') return;
+    closeMenu();
+    navToggle.focus();
+  });
+</script>
 <main id="main">
 <section class="shell hero" aria-labelledby="name">
   <div class="plot"><canvas id="bh-sim" role="img" aria-label="Illustrative animation: Two black holes spiral toward each other, merge and settle into a single remnant."></canvas></div>
